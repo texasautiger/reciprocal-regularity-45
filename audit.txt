@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+AFTS source: 28a1f47482f58a00d91088b7914eacc8bb51e6c1
+File: Reciprocal45.lean
+SHA256: F983870185928BEC4FB81E24167951881235BE12E1D6D681E439F2608806A021
+Lean exit code: 0
+
+'TimeScale.SelfAdjoint.Counterexamples45.first_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.second_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.second_corrected_hyp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.first_no_afts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.first_no_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.first_inv_not_rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.second_afts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.SelfAdjoint.Counterexamples45.second_no_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+

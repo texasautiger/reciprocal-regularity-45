@@ -1,0 +1,82 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=6.1in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\rd}{\mathrm{rd}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\lean}[1]{\texttt{#1}}
+\title[Two obstructions to global existence]{Two obstructions to global existence for self-adjoint equations on time scales}
+\author{John M. Davis}
+\date{December 12, 2026}
+\hypersetup{pdftitle={Two obstructions to global existence for self-adjoint equations on time scales},pdfauthor={John M. Davis}}
+\begin{document}
+\begin{abstract}
+Two positive coefficients on the same mixed time scale give counterexamples to the existence assertion of Bohner and Peterson's Theorem~4.5. In the first example the reciprocal coefficient has no finite left limit, and the solution cannot extend continuously to the next jump. In the second example the reciprocal is rd-continuous and a global solution exists in the quasi-derivative domain, but every solution for the prescribed data has a discontinuous delta derivative. Thus adding reciprocal rd-continuity alone leaves the printed existence assertion false. Both counterexamples are verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{The existence assertion}
+Bohner and Peterson \cite[\S4.1, pp.~135--136]{BP} consider the operator
+\begin{equation}\label{eq:op}
+ Lx=(p x^\Delta)^\Delta+q x^\sigma,\qquad x^\sigma=x\circ\sigma,
+\end{equation}
+where $p,q\in C_{\rd}$ and $p(t)\ne0$ on $\T$. Their domain $\D$ requires
+$x^\Delta$ to be continuous on $\T^\kappa$ and $(p x^\Delta)^\Delta$ to exist and be rd-continuous on $\T^{\kappa^2}$.
+Theorem~4.5 asserts that for $f\in C_{\rd}$ and prescribed $x(a),x^\Delta(a)$ the problem $Lx=f$ has a unique solution on all of $\T$.
+
+In both examples take $\T=[-1,0]\cup[1,\infty)$, $a=-1/2$, and $q=f=0$.
+Here $\T^\kappa=\T^{\kappa^2}=\T$. The point $0$ is left-dense with forward jump $\sigma(0)=1$. Rd-continuity permits a coefficient's finite left limit there to differ from its value at $0$. For any solution, the quasi-derivative $y=p x^\Delta$ satisfies $y^\Delta=0$, so $y$ is constant on $\T$. We choose the initial velocity in each example to give
+\begin{equation}\label{eq:flux}
+                      p(t)x^\Delta(t)=1 \qquad(t\in\T).
+\end{equation}
+
+\begin{proposition}\label{prop:first}
+Let $p(t)=-t$ for $t<0$ and $p(t)=1$ for $t\ge0$. With $x(a)=0$ and $x^\Delta(a)=2$, there is no global solution, even in the domain requiring continuity of $p x^\Delta$ in place of continuity of $x^\Delta$.
+\end{proposition}
+\begin{proof}
+The coefficient is positive and rd-continuous, with $p(0^-)=0$ and $p(0)=1$. Its reciprocal tends to $+\infty$ from the left. Since $p(a)=1/2$, equation~\eqref{eq:flux} gives $1+t x'(t)=0$ on $(a,0)$, where the delta derivative is the ordinary derivative. If a global solution existed, delta differentiability would make $x$ continuous on $[a,0]$. The function $F(t)=t e^{x(t)}$ would therefore be continuous there and satisfy
+\[
+ F'(t)=e^{x(t)}(1+t x'(t))=0 \qquad(a<t<0).
+\]
+The mean value theorem would give $F(a)=F(0)$, whereas $F(a)=-1/2$ and $F(0)=0$.
+\end{proof}
+
+\section{A bounded reciprocal and a jump in the derivative}
+\begin{proposition}\label{prop:second}
+Let $p(t)=1$ for $t<0$ and $p(t)=2$ for $t\ge0$. With $x(a)=0$ and $x^\Delta(a)=1$, there is a global solution in the quasi-derivative domain and none in $\D$.
+\end{proposition}
+\begin{proof}
+Both $p$ and $1/p$ are rd-continuous and bounded away from zero. Since $p(a)=1$, every solution satisfies~\eqref{eq:flux}. Thus $x^\Delta(t)=1$ for $a<t<0$, while $x^\Delta(0)=1/2$. Continuity of $x^\Delta$ at $0$ in the relative topology of $\T$ is impossible.
+
+For existence in the quasi-derivative domain, an explicit solution is
+\begin{equation}\label{eq:explicit}
+ x(t)=\begin{cases}
+ t+1/2, & -1\le t\le0,\\
+ (t+1)/2, & 1\le t.
+ \end{cases}
+\end{equation}
+At $0$ the function is continuous and its forward difference is $x(1)-x(0)=1/2$. On each dense interval its derivative is the indicated slope. Hence $p x^\Delta=1$ everywhere, and $(p x^\Delta)^\Delta=0$.
+\end{proof}
+
+The Archive of Formalized Time Scales (AFTS) identifies both regularity issues and describes the first obstruction on $[-1,0]\cup\{1\}$ \cite{AFTS}. Its existence and uniqueness theorem assumes $p,q,f,1/p\in C_{\rd}$, $p\ne0$, and $a\in\T^\kappa$, and requires continuity of $p x^\Delta$ on $\T^\kappa$. Writing $y=p x^\Delta$ explains both choices. The first equation of the associated system is $x^\Delta=y/p$, so the reciprocal enters as a coefficient. Even for constant $y=1$, a jump in $p$ can make the left limit of $x^\Delta$ differ from its value at the jump as in Proposition~\ref{prop:second}. In particular, imposing $1/p\in C_{\rd}$ while retaining $\D$ still excludes the solution~\eqref{eq:explicit}.
+
+\section{Lean verification}
+\emergencystretch=3em
+\lean{Reciprocal45.lean} was checked with Lean 4.36.0 at AFTS revision \lean{28a1f474}. Its predicate \lean{BookSolution} encodes the printed domain and equation. On this scale \lean{BookSolution.toAFTS} maps each such solution to the library predicate \lean{IsSolution}. The eight audited declarations give the following results.
+\begin{itemize}
+\item \lean{first\_hyp} and \lean{second\_hyp} check the printed assumptions on $p,q,f$, including nonvanishing of $p$. The theorem \lean{second\_corrected\_hyp} also checks rd-continuity of $1/p$ for the second coefficient.
+\item \lean{first\_no\_afts} proves nonexistence by the mean value argument above, and \lean{first\_no\_book} transfers it to $\D$. The theorem \lean{first\_inv\_not\_rd} deduces failure of reciprocal rd-continuity from nonexistence and the AFTS existence theorem.
+\item \lean{second\_afts} obtains existence from the library theorem \lean{exists\_isSolution}. Formula~\eqref{eq:explicit} is the paper's explicit witness. The theorem \lean{second\_no\_book} proves nonexistence in $\D$ by comparing the derivative's left limit with its value at zero.
+\end{itemize}
+The audit reports only \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+
+\subsection*{Acknowledgment} OpenAI Codex assisted in developing and checking the Lean proof and drafting this note.
+\begin{thebibliography}{2}
+\bibitem{BP} M. Bohner and A. Peterson, \emph{Dynamic Equations on Time Scales: An Introduction with Applications}, Birkh\"auser, Boston, 2001.
+\bibitem{AFTS} Archive of Formalized Time Scales, revision \lean{28a1f474},
+\href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/FORMALIZATION_NOTES.md#L196}{\emph{Chapter 4 formalization notes}}, items 2, 4, and 28, and
+\href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/TimeScales/SelfAdjoint/Existence.lean#L508}{\emph{Existence and uniqueness for initial value problems}}.
+\end{thebibliography}
+\end{document}
